@@ -1,0 +1,87 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+.player {
+    width: 300px;
+    background: #111;
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+.album {
+    width: 100%;
+    height: 200px;
+    background: url("https://picsum.photos/300/300") center/cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+.song-info {
+    text-align: center;
+}
+.song-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+.song-info p {
+    font-size: 14px;
+    color: #aaa;
+}
+.progress {
+    width: 100%;
+    height: 5px;
+    background: #333;
+    border-radius: 5px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+.progress span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: #ff4b5c;
+    animation: progressMove 5s linear infinite;
+}
+@keyframes progressMove {
+    from { width: 0; }
+    to { width: 100%; }
+}
+.controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.controls button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.controls button:hover {
+    transform: scale(1.2);
+}
+#play {
+    display: none;
+}
+.play-btn {
+    font-size: 30px;
+    cursor: pointer;
+}
+.play-btn::before {
+    content: "▶";
+}
+#play:checked + .play-btn::before {
+    content: "⏸";
+}
